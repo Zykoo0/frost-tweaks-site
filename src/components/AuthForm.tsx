@@ -1,8 +1,0 @@
- "use client";
-import { FormEvent, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-export default function AuthForm({mode}:{mode:"login"|"register"}) {
- const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false);
- async function submit(e:FormEvent){e.preventDefault();setBusy(true);setMessage("");try{const supabase=createClient();const result=mode==="register"?await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${location.origin}/dashboard`}}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;setMessage(mode==="register"?"Account request created. Check your email to confirm your address.":"Login successful. Open your dashboard.");if(mode==="login")location.href="/dashboard";}catch(err){setMessage(err instanceof Error?err.message:"Something went wrong.");}finally{setBusy(false);}}
- return <form onSubmit={submit}><label className="field">Email address<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label><label className="field">Password<input type="password" autoComplete={mode==="login"?"current-password":"new-password"} minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label><button className="btn primary" disabled={busy} style={{width:"100%"}}>{busy?"Please wait…":mode==="login"?"Log in":"Create account"}</button>{message&&<div className="notice" role="status">{message}</div>}</form>;
-}

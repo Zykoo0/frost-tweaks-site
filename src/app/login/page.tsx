@@ -1,3 +1,0 @@
-import Link from "next/link";
-import AuthForm from "@/components/AuthForm";
-export default function Login(){return <main className="shell"><header className="header"><Link href="/" className="brand">❄ FROST<b> TWEAKS</b></Link><Link href="/register" className="btn">Create account</Link></header><section className="form-wrap"><div className="eyebrow">WELCOME BACK</div><h1>Log in to Frost.</h1><p className="muted">Access your account and product dashboard.</p><AuthForm mode="login"/><p className="muted">New to Frost? <Link href="/register" style={{color:"#8edcff"}}>Create an account</Link>.</p></section></main>}
